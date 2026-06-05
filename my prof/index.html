@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Hasanam Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Fraunces:wght@400;700&family=Annie+Use+Your+Telescope&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:linear-gradient(
+    135deg,
+    #817f7e,
+    #666363
+    );
+
+    font-family:'Fraunces',serif;
+}
+
+/* NAVBAR */
+
+nav{
+    position:sticky;
+    top:0;
+    z-index:1000;
+
+    display:flex;
+    justify-content:center;
+    gap:50px;
+
+    padding:20px;
+
+    background:#eecdcd;
+
+    box-shadow:0 5px 15px rgba(0,0,0,.15);
+}
+
+nav a{
+    text-decoration:none;
+    color:#5f4d4d;
+    font-size:22px;
+    font-family:'Black Ops One',sans-serif;
+
+    transition:.3s;
+}
+
+nav a:hover{
+    transform:translateY(-3px);
+}
+
+nav a::after{
+    content:"";
+    display:block;
+
+    width:0;
+
+    height:3px;
+
+    background:#5f4d4d;
+
+    transition:.3s;
+}
+
+nav a:hover::after{
+    width:100%;
+}
+
+/* HERO */
+
+.hero{
+    text-align:center;
+    padding:60px 20px;
+}
+
+.hero h1{
+    color:#f5dddd;
+    font-size:60px;
+}
+
+.hero p{
+    color:white;
+    margin-top:15px;
+    font-size:22px;
+}
+
+.hero-btn{
+    display:inline-block;
+
+    margin-top:25px;
+
+    padding:12px 25px;
+
+    background:#cbd8f0;
+
+    border-radius:15px;
+
+    text-decoration:none;
+
+    color:black;
+
+    transition:.3s;
+}
+
+.hero-btn:hover{
+    transform:translateY(-5px);
+}
+
+/* PROFILE CARD */
+
+.card{
+    width:420px;
+    max-width:90%;
+
+    margin:auto;
+
+    background:#eecdcd;
+
+    border-radius:20px;
+
+    padding:25px;
+
+    text-align:center;
+
+    box-shadow:0 15px 35px rgba(0,0,0,.25);
+
+    animation:fadeIn 1s ease;
+}
+
+.profile-img{
+    width:200px;
+    height:200px;
+
+    border-radius:50%;
+
+    object-fit:cover;
+
+    transition:.3s;
+}
+
+.profile-img:hover{
+    transform:scale(1.05);
+}
+
+.name{
+    margin-top:15px;
+
+    font-size:40px;
+
+    font-family:'Annie Use Your Telescope',cursive;
+
+    color:#736868;
+}
+
+.info{
+    margin-top:10px;
+
+    color:#736868;
+
+    font-family:'Black Ops One',sans-serif;
+}
+
+/* SECTIONS */
+
+.section{
+    width:800px;
+    max-width:90%;
+
+    margin:50px auto;
+
+    background:white;
+
+    padding:25px;
+
+    border-radius:20px;
+
+    text-align:center;
+}
+
+.section h2{
+    margin-bottom:20px;
+
+    font-family:'Black Ops One',sans-serif;
+}
+
+/* SKILLS */
+
+.skills{
+    display:flex;
+
+    flex-wrap:wrap;
+
+    justify-content:center;
+
+    gap:15px;
+}
+
+.skill{
+    background:#cbd8f0;
+
+    padding:10px 20px;
+
+    border-radius:15px;
+
+    transition:.3s;
+}
+
+.skill:hover{
+    transform:translateY(-3px);
+    background:#b0bfdc;
+}
+
+/* PROJECTS */
+
+.project-card{
+    background:#efefef;
+
+    border-radius:15px;
+
+    padding:20px;
+
+    margin-top:25px;
+
+    transition:.3s;
+}
+
+.project-card:hover{
+    transform:translateY(-8px);
+
+    box-shadow:0 15px 30px rgba(0,0,0,.15);
+}
+
+.project-card img{
+    width:100%;
+
+    border-radius:10px;
+
+    margin-top:15px;
+}
+
+.project-btn{
+    display:inline-block;
+
+    margin-top:15px;
+
+    text-decoration:none;
+
+    background:#cbd8f0;
+
+    color:black;
+
+    padding:10px 15px;
+
+    border-radius:10px;
+
+    transition:.3s;
+}
+
+.project-btn:hover{
+    transform:scale(1.05);
+}
+
+/* CONTACT */
+
+.github{
+    display:inline-block;
+
+    text-decoration:none;
+
+    padding:15px 25px;
+
+    background:#cbd8f0;
+
+    color:black;
+
+    border-radius:15px;
+
+    transition:.3s;
+}
+
+.github:hover{
+    transform:translateY(-4px);
+}
+
+/* FOOTER */
+
+footer{
+    text-align:center;
+
+    color:white;
+
+    padding:30px;
+
+    margin-top:30px;
+}
+
+/* ANIMATION */
+
+@keyframes fadeIn{
+
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<nav>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+</nav>
+
+<section class="hero" id="home">
+    <h1>Hi, I'm Hasanam 👋</h1>
+
+    <p>Future Full Stack Developer</p>
+
+    <a href="#contact" class="hero-btn">
+        Contact Me
+    </a>
+</section>
+
+<div class="card">
+
+    <img src="images/HS.jfif" alt="Profile" class="profile-img">
+
+    <h2 class="name">Hasanam</h2>
+
+    <p class="info">Age: 15</p>
+    <p class="info">Country: Iran</p>
+    <p class="info">Learning: HTML & CSS</p>
+    <p class="info">Goal: Full Stack Developer</p>
+
+</div>
+
+<section class="section" id="about">
+
+    <h2>About Me</h2>
+
+    <p>
+        Hi, I'm Hasanam. I am learning HTML and CSS
+        and my goal is to become a professional
+        Full Stack Developer.
+    </p>
+
+</section>
+
+<section class="section">
+
+    <h2>Skills</h2>
+
+    <div class="skills">
+
+        <div class="skill">HTML</div>
+
+        <div class="skill">CSS</div>
+
+        <div class="skill">JavaScript</div>
+
+        <div class="skill">Programming</div>
+
+    </div>
+
+</section>
+
+<section class="section" id="projects">
+
+    <h2>Projects</h2>
+
+    <div class="project-card">
+
+        <h3>The Model Car</h3>
+
+        <p>My first HTML & CSS project.</p>
+
+        <img src="images/car1.png" alt="car project">
+
+        <a href="https://github.com/Hasanam15/car1.git " 
+        target="_blank"
+        class="project-btn">
+            View Project
+        </a>
+
+    </div>
+
+    <div class="project-card">
+
+        <h3>My Profile</h3>
+
+        <p>Personal profile website.</p>
+
+        <img src="images/profile.png" alt="profile project">
+
+        <a href="#" class="project-btn">
+            View Project
+        </a>
+
+    </div>
+
+</section>
+
+<section class="section" id="contact">
+
+    <h2>Contact</h2>
+
+    <a
+    href="https://github.com/Hasanam15"
+    target="_blank"
+    class="github">
+
+        GitHub
+
+    </a>
+
+</section>
+
+<footer>
+
+    © 2026 Hasanam
+
+    <br><br>
+
+    Built With HTML & CSS
+
+</footer>
+
+</body>
+</html>
